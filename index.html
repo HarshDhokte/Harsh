@@ -13,7 +13,7 @@
   /* the preloader plays once per visit: coming back from a case study (or reloading) skips it */
   try { if (sessionStorage.getItem('hd-pl')) document.documentElement.classList.add('no-pl'); else sessionStorage.setItem('hd-pl', '1'); } catch (err) {}
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;700&display=swap">
 
 <style>
   /* Layout: one 720px column ruled on both sides; a full-width hairline closes each section. */
@@ -22,7 +22,7 @@
     --bg: #f5f8ff;                        /* page */
     --surface: #ffffff;                   /* sheets, floating buttons */
     --frame: #ffffff;                     /* white edge on the tilted photos */
-    --ink: #1c2233;                       /* headings and lead text */
+    --ink: #2e3038;                       /* headings and lead text: a dark grey, softer than black */
     --soft: #4d5569;                      /* hero text and reading text in sheets */
     --body: var(--soft);
     --muted: #7d8497;                     /* paragraphs, labels */
@@ -56,7 +56,7 @@
     --accent: var(--pink);                /* each section sets its own */
 
     /* Type */
-    --sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     /* One type scale for the whole page: 12 / 14 / 16 / 20, weights 400 and 500 */
     --fs-xs: 12px;                        /* tags, tooltips, small buttons, section labels */
@@ -150,7 +150,7 @@
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   @media (hover: none) { html:has(dialog[open]) { overflow: hidden; } }   /* on touch screens, hold the page still behind an open sheet */
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.35 var(--sans); -webkit-font-smoothing: antialiased; transition: background-color .35s ease, color .35s ease; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 300 16px/1.35 var(--sans); -webkit-font-smoothing: antialiased; transition: background-color .35s ease, color .35s ease; }
   h1, h2, h3, p, ul, hr { margin: 0; }
   ul { padding: 0; list-style: none; }
   a { color: inherit; text-decoration: none; }
@@ -171,8 +171,17 @@
   .sakura { position: absolute; top: 0; left: 0; z-index: 0; display: block; pointer-events: none; image-rendering: pixelated; }
   .js .sakura { opacity: 0; transition: opacity 1.2s ease .2s; }
   .js.ready .sakura { opacity: 1; }
-  .hero__top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .hero__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
   .hero__name { font-size: var(--fs-md); font-weight: 500; line-height: 24px; color: var(--ink); }
+  /* ---------- brush lettering (Network, by Yasir Ekinci) for the name and the footer heading ---------- */
+  @font-face { font-family: "Network"; src: url("fonts/network.woff2") format("woff2"); font-display: swap; }
+  .hand { font-family: "Network", var(--sans); font-weight: 400; letter-spacing: .01em; color: var(--ink); }
+  /* HD monogram in the brush lettering above the name */
+  .hero__mark { display: block; width: max-content; margin: 0 0 12px -2px; font-size: 66px; line-height: .8; letter-spacing: -.01em; user-select: none; }   /* a light stroke gives the brush lines the weight of the sketch */
+  .contact__title { margin: 0 0 20px; font-size: clamp(52px, 5.4vw, 72px); line-height: .92; }
+  /* wide screens: the text sits over the scene's sky; room at the bottom keeps the grass below the links on every width */
+  @media (min-width: 960px) { .contact > .col { padding-block: 56px 190px; } }
+  @media (max-width: 560px) { .hero__mark { font-size: 58px; margin-bottom: 10px; } }
   .hero__role { font-size: var(--fs-md); line-height: 24px; color: var(--soft); text-wrap: balance; }
   .hero__copy { display: grid; gap: 20px; max-width: 520px; margin-top: 56px; }
   .hero__copy p { font-size: var(--fs-md); line-height: 26px; color: var(--soft); text-wrap: pretty; }
@@ -329,6 +338,66 @@
   .sheet__dl:hover { opacity: .85; }
   .sheet__dl svg { width: 16px; height: 16px; }
   .sheet__close:focus-visible { border-radius: 50%; outline-offset: 2px; }
+  /* ---------- About window: the Figma artwork, with the text, photo and links laid over it at the design's positions.
+     --u is one pixel of the 1440 x 932 design, so every element keeps the design's proportions at any window size. ---------- */
+  .sheet.sheet--about { width: min(1120px, calc(100vw - 32px), calc((100dvh - 50px) * 1440 / 899 + 10px)); max-height: none; border: 5px solid #fff; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, #c5e1f3, #fefefe 92%); color: #1b1c22; color-scheme: light; }
+  .sheet--about .aw-scroll { padding: 0; overflow: hidden; container-type: inline-size; }
+  .aw { --u: calc(100cqw / 1440); position: relative; aspect-ratio: 1440 / 899; overflow: hidden;
+        background: linear-gradient(180deg, #c5e1f3 0%, #d1e1ee 11.1%, #dce1ea 22.3%, #dfe3eb 33.4%, #e2e6ed 44.5%, #e6e9ee 55.7%, #ebedf1 66.8%, #f2f3f6 78%, #f8f9fa 89.1%, #fefefe 100%); }
+  .aw__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .aw__cl, .aw__torii { display: none; }
+  .aw__petals { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  .aw__petal { position: absolute; top: 0; left: 0; width: calc(var(--u) * 14); height: calc(var(--u) * 9); image-rendering: pixelated; will-change: transform; animation: aw-fall var(--t) linear var(--d) infinite; }
+  @keyframes aw-fall {
+    0% { transform: translate(var(--x0), -30px) rotate(0deg); opacity: 0; }
+    6% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translate(var(--x1), var(--y1)) rotate(var(--r)); opacity: 0; }
+  }
+  .aw__petal svg { display: block; width: 100%; height: 100%; }
+  @media (prefers-reduced-motion: reduce) { .aw__petal { animation: none; display: none; } }
+  .aw__title { position: absolute; z-index: 2; left: 0; right: 0; text-align: center; top: calc(var(--u) * 46); margin: 0; font-size: calc(var(--u) * 81); line-height: .86; color: #111; }
+  .aw__text { position: absolute; z-index: 2; left: calc(var(--u) * 720); top: calc(var(--u) * 236); width: calc(var(--u) * 690); }
+  .aw__me { display: block; width: calc(var(--u) * 168); height: calc(var(--u) * 198); object-fit: cover; border: calc(var(--u) * 3) solid #f4f4f6; border-radius: calc(var(--u) * 12); box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 14) rgba(20, 24, 40, .12); }
+  .aw__hi { margin: calc(var(--u) * 26) 0 0; font-size: calc(var(--u) * 38); font-weight: 300; line-height: 1.2; letter-spacing: -.01em; color: #6b6e78; }
+  .aw__hi b { font-weight: 500; color: #2e3038; }
+  .aw__bio { margin: calc(var(--u) * 22) 0 0; font-size: calc(var(--u) * 19); line-height: 1.42; color: #3a3c44; }
+  .aw__label { margin: calc(var(--u) * 26) 0 0; font-size: calc(var(--u) * 18); font-weight: 500; color: #d6578c; }
+  .aw__org { margin: calc(var(--u) * 10) 0 0; font-size: calc(var(--u) * 19); font-weight: 500; color: #2e3038; }
+  .aw__role { margin: calc(var(--u) * 6) 0 0; font-size: calc(var(--u) * 18); color: #6b6e78; }
+  .aw__role span { margin-inline: calc(var(--u) * 8); }
+  .aw__links { display: flex; gap: calc(var(--u) * 36); margin: calc(var(--u) * 34) 0 0; }
+  .aw__links a, .aw__links button { display: inline-flex; align-items: center; gap: calc(var(--u) * 8); padding: 0; border: 0; background: none; font: inherit; font-size: calc(var(--u) * 28); line-height: 1.2; color: #1f5fe6; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: calc(var(--u) * 6); cursor: pointer; }
+  .aw__links svg { width: calc(var(--u) * 24); height: calc(var(--u) * 24); transition: transform .2s; }
+  .aw__links :is(a, button):hover svg { transform: translate(2px, -2px); }
+  .aw__close { position: absolute; z-index: 5; top: 14px; right: 14px; background: rgba(255, 255, 255, .88); border-color: rgba(20, 24, 40, .12); color: #1b1c22; }
+  .aw__close:hover { background: #fff; }
+  /* phones: one column on the same gradient, with the cloud and torii pieces */
+  @media (max-width: 720px) {
+    .sheet.sheet--about { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); border-width: 4px; }
+    .sheet--about .aw-scroll { overflow: auto; }
+    .aw { --u: .42px; aspect-ratio: auto; display: flex; flex-direction: column; padding: 0 22px; }
+    .aw__art { display: none; }
+    .aw__cl, .aw__torii { display: block; position: relative; height: auto; pointer-events: none; }
+    .aw__cl--l { width: 78%; margin: 0 0 0 -22px; }
+    .aw__cl--r { position: absolute; top: 210px; right: -10px; width: 62%; opacity: .9; }
+    .aw__title, .aw__text { position: relative; left: auto; right: auto; top: auto; width: auto; }
+    .aw__title { order: -1; margin-top: 26px !important; }
+    .aw__title { margin: 4px 0 0; font-size: 54px; text-align: center; }
+    .aw__text { margin-top: 24px; }
+    .aw__me { width: 118px; height: 139px; border-width: 3px; border-radius: 12px; }
+    .aw__hi { margin-top: 18px; font-size: 26px; }
+    .aw__bio { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+    .aw__label { margin-top: 18px; font-size: 14px; }
+    .aw__org { margin-top: 6px; font-size: 15px; }
+    .aw__role { margin-top: 3px; font-size: 14px; }
+    .aw__role span { margin-inline: 6px; }
+    .aw__links { gap: 26px; margin-top: 18px; }
+    .aw__links a, .aw__links button { font-size: 19px; gap: 5px; text-underline-offset: 4px; }
+    .aw__links svg { width: 16px; height: 16px; }
+    .aw__torii { width: 86%; margin: 26px auto 0; }
+    .aw__petal { width: 9px; height: 6px; }
+  }
   .sheet__scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px 36px 36px; }
   .sheet__title { font-size: var(--fs-lg); font-weight: 500; line-height: 28px; text-wrap: balance; }
   .sheet__scroll > p { margin-top: 12px; font-size: var(--fs-md); line-height: 1.55; color: var(--body); text-wrap: pretty; }
@@ -374,9 +443,26 @@
   /* ---------- Smaller screens ---------- */
   /* a second heading for the other selected projects, same style as Featured projects */
   .work__title--more { margin-top: clamp(64px, 7vw, 96px); }
+  /* ---------- About: life beyond the screen ---------- */
+  .about { border-bottom: 1px solid var(--line); }
+  .about__track { position: relative; }
+  .about__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .about__box { position: absolute; top: 92px; bottom: 36px; left: 50%; width: min(1100px, calc(100% - 2 * var(--edge))); transform: translateX(-50%); }
+  .about__ph { position: absolute; margin: 0; border-radius: 10px; overflow: hidden; background: var(--line); box-shadow: 0 14px 34px -16px rgba(16, 18, 30, .45); transform-origin: 50% 50%; will-change: transform; }
+  .about__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .about__text { position: absolute; left: 50%; top: 50%; width: min(880px, 100%); transform: translate(-50%, -50%); text-align: center; will-change: opacity, transform; }
+  .about__label { margin: 0 0 14px; font-size: var(--fs-md); font-weight: 300; line-height: 24px; color: var(--muted); }
+  .about__lines { margin: 0; font-size: clamp(20px, 2.2vw, 30px); font-weight: 300; line-height: 1.38; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+  .about__lines span { display: block; }
+  .about__more { margin-top: 22px; padding: 4px 2px; border: 0; background: none; font: inherit; font-size: var(--fs-sm); color: var(--muted); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; cursor: pointer; transition: color .2s; }
+  .about__more:hover { color: var(--ink); }
+  @media (max-width: 700px) { .about__box { top: 84px; bottom: 24px; } .about__lines span { display: inline; } .about__lines span::after { content: " "; } }
+  /* the hd monogram in the ink colour (black, white in dark mode), in place of the name */
+  .dock .dock__hd { display: block; font-family: "Network", var(--sans); font-size: 40px; font-weight: 400; line-height: .8; letter-spacing: 0; color: var(--ink); padding: 2px 4px 0 2px; transition: transform .25s; }
+  .dock .dock__hd:hover { transform: rotate(-5deg); }
   @media (max-width: 900px) { .projs { grid-template-columns: minmax(0, 1fr); max-width: none; } .work__title { max-width: none; margin-bottom: 24px; } }
   /* section headings in the accent pink */
-  .work__title { color: var(--pink); font-weight: 600; }
+  .work__title { color: var(--pink); font-weight: 500; }
   .work__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: min(940px, 72vw); margin: 0 auto 18px; }
   .work__bar .work__title { max-width: none; margin: 0; }
   .slide-btns { display: flex; gap: 8px; }
@@ -448,7 +534,7 @@
   .projs.projs--more .proj__head { grid-column: 2; grid-row: 1; position: relative; display: block; padding: 0; }
   .projs.projs--more .proj__text { display: flex; flex-direction: column; }
   .projs.projs--more .proj__tags { order: -1; gap: 0; margin: 0 0 10px; padding-right: 40px; }
-  .projs.projs--more .proj__tags > span { height: auto; padding: 0; background: none; color: var(--muted); font-weight: 400; }
+  .projs.projs--more .proj__tags > span { height: auto; padding: 0; background: none; color: var(--muted); font-weight: 300; }
   .projs.projs--more .proj__tags > span + span::before { content: "\2022"; margin-inline: 8px; color: var(--rule); }
   .projs.projs--more .proj__title { padding-right: 40px; font-size: var(--fs-lg); line-height: 28px; transition: color .25s; }
   .projs.projs--more .proj__desc { margin-top: 10px; max-width: 560px; -webkit-line-clamp: 2; }
@@ -500,6 +586,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/network.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <!-- ===== Preloader: a brush "h" fills while the page loads, then the sheet lifts (delete this block to remove it) ===== -->
@@ -523,7 +610,7 @@
 
   <!-- ===== Floating nav: appears once the hero's nav pill scrolls away ===== -->
   <nav class="dock" aria-label="Quick navigation">
-    <a class="dock__name" href="#top">Harsh Dhokte</a>
+    <a class="dock__name dock__hd hand" href="#top" aria-label="Harsh Dhokte, back to top">hd</a>
     <div class="dock__links">
       <a class="roll dock__home" href="#top"><span class="roll__clip"><span>Home</span><span aria-hidden="true">Home</span></span></a>
       <a class="roll" href="#work"><span class="roll__clip"><span>Work</span><span aria-hidden="true">Work</span></span></a>
@@ -607,7 +694,7 @@
             </a>
           </li>
           <li>
-            <a class="proj proj--cover" style="--cover-bg: linear-gradient(180deg, #f5f5f5 0%, #f8f5f3 30%, #fcf6f2 50%, #fef5ea 66%, #fef1dd 80%, #fde6c6 92%, #fbdcb4 100%); --cover-bg-dark: linear-gradient(180deg, #222636 0%, #222636 50%, #2e2b35 65%, #47383a 80%, #5e4536 92%, #66493a 100%)" href="Neo/index.html">
+            <a class="proj proj--cover" style="--cover-bg: linear-gradient(180deg, #f7f9fd 0%, #f8f9fc 45%, #fbf5f0 64%, #fdeedd 79%, #fde4c7 91%, #fbdcb4 100%); --cover-bg-dark: linear-gradient(180deg, #222636 0%, #222636 50%, #2e2b35 65%, #47383a 80%, #5e4536 92%, #66493a 100%)" href="Neo/index.html">
               <span class="proj__head">
                 <span class="proj__text">
                   <span class="proj__title">Neo Agentic AI Shopping Assistant</span>
@@ -655,7 +742,7 @@
             </a>
           </li>
           <li>
-            <a class="proj proj--cover" style="--cover-bg: linear-gradient(180deg, #f5f5f5 0%, #f6f6f5 10%, #f9f7f5 25%, #fbf8f5 40%, #fdfaf5 55%, #fefbf6 70%, #fff8ee 80%, #fff1dd 90%, #ffedd5 95%, #ffeacd 100%); --cover-bg-dark: linear-gradient(180deg, #222636 0%, #222636 50%, #2e2b35 65%, #47383a 80%, #5e4536 92%, #66493a 100%)" href="https://app.notion.com/p/UPI-Companion-App-Case-Study-2f2163fb54d18153be46f54f4cdfe8c9" target="_blank" rel="noopener">
+            <a class="proj proj--cover" style="--cover-bg: linear-gradient(180deg, #f7f9fd 0%, #f8f9fc 55%, #fbf7f2 72%, #fff3e4 84%, #ffeed8 93%, #ffeacd 100%); --cover-bg-dark: linear-gradient(180deg, #222636 0%, #222636 50%, #2e2b35 65%, #47383a 80%, #5e4536 92%, #66493a 100%)" href="https://app.notion.com/p/UPI-Companion-App-Case-Study-2f2163fb54d18153be46f54f4cdfe8c9" target="_blank" rel="noopener">
               <span class="proj__head">
                 <span class="proj__text">
                   <span class="proj__title">Budgeting companion for UPI users</span>
@@ -675,7 +762,8 @@
     <!-- ===== Contact ===== -->
     <section class="contact" id="contact">
       <div class="col">
-        <h2 class="contact__lead">Always up for a new design challenge.<br> Have a role, an idea, or just want to talk design? Say hello.</h2>
+        <h2 class="contact__title hand">Lets<br>Connect</h2>
+        <p class="contact__lead">Always up for a new design challenge.<br> Have a role, an idea, or just want to talk design? Say hello.</p>
         <p class="contact__mail">
           <a class="contact__email" id="email" href="mailto:harshyd13033@gmail.com">harshyd13033@gmail.com</a>
           <button class="copy" id="copy-email" type="button" aria-live="polite">Copy</button>
@@ -766,24 +854,29 @@
 </dialog>
 
 <!-- ===== About ===== -->
-<dialog class="sheet" id="sheet-about" aria-labelledby="sheet-about-title">
-  <div class="sheet__bar">
-    <p class="sheet__kind">About</p>
-    <button class="sheet__close" type="button" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
-  </div>
-  <div class="sheet__scroll">
-    <h2 class="sheet__title" id="sheet-about-title">I'm a final-year UX Design student at Symbiosis Institute of Design, Pune.</h2>
-    <p>I specialise in research-driven digital product design. I like to start with user research, turn the insights into wireframes and prototypes, and design for people in areas like healthcare, fintech and culture.</p>
-    <h3 class="sheet__label">Education</h3>
-    <ul class="edu">
-      <li><span><b>B.Des, User Experience Design</b>Symbiosis Institute of Design</span><span class="edu__when">2023–2027</span></li>
-      <li><span><b>12th Grade, Science (PCM + Computer Science)</b>Nowrosjee Wadia College</span><span class="edu__when">2020–2022</span></li>
-      <li><span><b>10th, State Board</b>JN Petit Technical High School</span><span class="edu__when">2008–2020</span></li>
-    </ul>
-    <h3 class="sheet__label">Skills</h3>
-    <ul class="chips"><li>UX Research</li><li>Contextual Study</li><li>Wireframing</li><li>Prototyping</li><li>Information Architecture</li><li>Interaction Design</li><li>Usability Testing</li><li>Design Systems</li><li>UX Writing</li><li>Psychology in Design</li></ul>
-    <h3 class="sheet__label">Tools</h3>
-    <ul class="chips"><li>Figma</li><li>Figma Make</li><li>Adobe Illustrator</li><li>Miro</li><li>Stitch</li><li>NotebookLM</li><li>Claude</li><li>Claude Code</li><li>HTML/CSS</li></ul>
+<dialog class="sheet sheet--about" id="sheet-about" aria-labelledby="aw-title">
+  <button class="sheet__close aw__close" type="button" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+  <div class="sheet__scroll aw-scroll">
+    <div class="aw">
+      <img class="aw__art" src="images/about-window/art.webp" width="1440" height="899" alt="" aria-hidden="true">
+      <img class="aw__cl aw__cl--l" src="images/about-window/clouds-left.webp" width="887" height="303" alt="" aria-hidden="true">
+      <img class="aw__cl aw__cl--r" src="images/about-window/clouds-right.webp" width="1000" height="442" alt="" aria-hidden="true">
+      <div class="aw__petals" aria-hidden="true"></div>
+      <h2 class="aw__title hand" id="aw-title">About me</h2>
+      <div class="aw__text">
+        <img class="aw__me" src="images/about-window/me.webp" width="420" height="495" alt="Harsh Dhokte taking a mirror selfie in a blue shirt">
+        <p class="aw__hi">Greetings this is <b>Harsh!</b></p>
+        <p class="aw__bio">I'm a final-year UX Design student based in Pune, passionate about understanding people, solving problems and creating thoughtful digital experiences. I enjoy exploring the intersection of design, technology and human behaviour.</p>
+        <p class="aw__label">My Industry Experience</p>
+        <p class="aw__org">Doastra Technologies (formerly Talkd)</p>
+        <p class="aw__role">UI/UX Intern <span aria-hidden="true">•</span> 2 months</p>
+        <p class="aw__links">
+          <button type="button" data-sheet="resume" aria-haspopup="dialog">Resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></button>
+          <a href="https://www.linkedin.com/in/harsh-dhokte-92042a287/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></a>
+        </p>
+      </div>
+      <img class="aw__torii" src="images/about-window/torii.webp" width="900" height="681" alt="" aria-hidden="true">
+    </div>
   </div>
 </dialog>
 
@@ -829,10 +922,12 @@
     /* SOUND:BEGIN */
     const sound = { on: true };                                          /* on by default; a visitor who switches it off keeps it off (remembered below) */
     try { if (localStorage.getItem('hd-sound') === 'off') sound.on = false; } catch (err) {}
-    let ac = null, noise = null;
+    let ac = null, noise = null, master = null;
+    const VOLUME = 2.4;                                                  /* one dial for every sound below; 1 = the original level */
     const getAudio = () => {
       if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ac = new AC(); }
       if (ac.state === 'suspended' && ac.resume) Promise.resolve(ac.resume()).catch(() => {});
+      if (!master) { master = ac.createGain(); master.gain.value = VOLUME; master.connect(ac.destination); }
       return ac;
     };
     const tone = (from, to, dur, vol, at = 0) => {                      /* a short sine blip that glides from one pitch to another */
@@ -843,7 +938,7 @@
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(c.destination);
+      o.connect(g); g.connect(master);
       o.start(t); o.stop(t + dur + 0.02);
     };
     const snap = (vol, at = 0) => {                                     /* a 30ms burst of filtered noise: the "click" in the click */
@@ -857,7 +952,7 @@
       src.buffer = noise; hp.type = 'highpass'; hp.frequency.value = 2500;
       g.gain.setValueAtTime(vol, t);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
-      src.connect(hp); hp.connect(g); g.connect(c.destination);
+      src.connect(hp); hp.connect(g); g.connect(master);
       src.start(t);
     };
     const VOICES = {
@@ -958,6 +1053,19 @@
         card.addEventListener('pointermove', follow);
         card.addEventListener('pointerleave', hidePill);
       });
+      /* scrolling moves cards under a still mouse without any pointer event, so check what is under the pointer after each scroll */
+      let seen = false;
+      addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { x = e.clientX; y = e.clientY; seen = true; } }, { passive: true });
+      let check = 0;
+      addEventListener('scroll', () => {
+        if (!seen || check) return;
+        check = requestAnimationFrame(() => {
+          check = 0;
+          const over = document.elementFromPoint(x, y)?.closest('.proj:not(.proj--soon)');
+          if (over) { cursor.classList.add('is-on'); place(); } else hidePill();
+        });
+      }, { passive: true });
+      document.addEventListener('mouseleave', hidePill);
       root.classList.add('cursor-ready');
     }
 
@@ -1112,8 +1220,8 @@
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 3);
       const vw = document.documentElement.clientWidth;
-      dc = Math.max(2, Math.round(vw * dpr / (vw < 760 ? 150 : 256)));   /* one cell in whole device pixels keeps edges crisp */
-      cell = dc / dpr;
+      cell = Math.min(vw < 760 ? vw / 150 : vw / 256, 6);                   /* the cell grows smoothly with the window, so the branch keeps one size at a given width */
+      dc = Math.max(2, Math.ceil(cell * dpr));                              /* drawn in whole device pixels, then scaled to the cell size */
       const across = Math.min(COLS + 8, Math.floor(vw / cell));
       cv.width = across * dc; cv.height = (ROWS + FALL) * dc;
       cv.style.width = across * cell + 'px'; cv.style.height = (ROWS + FALL) * cell + 'px';
@@ -1348,6 +1456,30 @@ const MON = {"pal":{"k":"#3c4245","b":"#607d99","d":"#4f6879","c":"#f9e4b9","C":
       new IntersectionObserver(([seen]) => { visible = seen.isIntersecting; wake(); }).observe(box);                              /* animate only while on screen */
     }
     else { visible = true; load(); }
+  })();
+</script>
+<script>
+  /* About window: pixel petals drift across the sky while the window is open */
+  (() => {
+    const box = document.querySelector('.aw__petals'), dlg = document.getElementById('sheet-about');
+    if (!box || !dlg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const svg = (c1, c2) => `<svg viewBox="0 0 7 5" shape-rendering="crispEdges"><path fill="${c2}" d="M0 3h1v2H0zM1 4h3v1H1z"/><path fill="${c1}" d="M2 0h4v1H2zM1 1h6v1H1zM0 2h7v1H0zM1 3h5v1H1z"/><path fill="#fbd9e6" d="M2 1h2v1H2z"/></svg>`;
+    const tones = [['#f2a7c1', '#d06e93'], ['#ee9bb8', '#c95f86'], ['#f6bdd1', '#da86a5']];
+    const rand = (a, b) => a + Math.random() * (b - a);
+    let made = false;
+    const make = () => {
+      if (made) return; made = true;
+      const w = box.clientWidth, hgt = box.clientHeight, n = w < 500 ? 16 : 34;   /* replaces the petals that were drawn into the artwork */
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement('i'), [c1, c2] = tones[i % 3];
+        el.className = 'aw__petal'; el.innerHTML = svg(c1, c2);
+        const x0 = rand(-0.15, 0.95) * w;
+        const s = rand(0.75, 1.9);   /* small and large petals, like the drawn ones */
+        el.style.cssText = `--x0:${x0}px;--x1:${x0 + rand(0.18, 0.45) * w}px;--y1:${hgt + 40}px;--r:${rand(-280, 280)}deg;--t:${rand(10, 19)}s;--d:${-rand(0, 19)}s;scale:${s};`;
+        box.appendChild(el);
+      }
+    };
+    new MutationObserver(() => { if (dlg.open) make(); }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
   })();
 </script>
 </body>
