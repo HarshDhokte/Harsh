@@ -460,6 +460,7 @@
   /* the hd monogram in the ink colour (black, white in dark mode), in place of the name */
   .dock .dock__hd { display: block; font-family: "Network", var(--sans); font-size: 40px; font-weight: 400; line-height: .8; letter-spacing: 0; color: var(--ink); padding: 2px 4px 0 2px; transition: transform .25s; }
   .dock .dock__hd:hover { transform: rotate(-5deg); }
+  .proj__tags > .tag-intern { color: var(--pink); }   /* the internship tag, highlighted in the accent pink */
   @media (max-width: 900px) { .projs { grid-template-columns: minmax(0, 1fr); max-width: none; } .work__title { max-width: none; margin-bottom: 24px; } }
   /* section headings in the accent pink */
   .work__title { color: var(--pink); font-weight: 500; }
@@ -680,13 +681,27 @@
              --glow on each panel is the colour of its corner glow, as R G B. -->
         <ul class="projs projs--featured" id="projects">
           <li>
+            <a class="proj proj--cover" style="--cover-bg: linear-gradient(180deg, #f8fbff 0%, #f6faff 30%, #f1f7ff 55%, #eaf3fe 75%, #e5f0fe 90%, #e2eefd 100%); --cover-bg-dark: linear-gradient(180deg, #222636 0%, #222636 50%, #222c42 65%, #23355a 80%, #254070 92%, #26457a 100%)" href="CareOS/index.html">
+              <span class="proj__head">
+                <span class="proj__text">
+                  <span class="proj__title">Dementia &amp; Alzheimer&#39;s care app</span>
+                  <span class="proj__desc">A shared care platform that connects families and caregivers to coordinate daily routines and ensure continuity of care.</span>
+                  <span class="sr-only">Opens the case study.</span>
+                  <span class="proj__tags"><span>Academic Project</span><span>Health Tech</span></span>
+                </span>
+                <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+              <span class="proj__media"><img class="proj__cover" src="images/cover-care.webp" width="1400" height="800" alt="" loading="lazy"></span>
+            </a>
+          </li>
+          <li>
             <a class="proj proj--cover" style="--cover-bg: linear-gradient(180deg, #fcf8fb 0%, #fcf7fa 30%, #fdf3f8 55%, #feedf5 75%, #ffe9f4 90%, #ffe5f2 100%); --cover-bg-dark: linear-gradient(180deg, #222636 0%, #222636 50%, #2c2739 65%, #432e48 80%, #583356 92%, #5f3559 100%)" href="benefits-portal-case-study/index.html">
               <span class="proj__head">
                 <span class="proj__text">
                   <span class="proj__title">Simplifying Employee Benefits at Scale</span>
                   <span class="proj__desc">Designed employee benefits experiences for a large enterprise, simplifying access to welfare schemes and claims for active and retired employees.</span>
                   <span class="sr-only">Opens the case study. Shared under NDA.</span>
-                  <span class="proj__tags"><span>Internship</span><span>Enterprise</span><span class="tag-nda" title="Shared under NDA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect class="lock-body" x="4" y="9.5" width="16" height="12.5" rx="4.5"/><path d="M12 14.4v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>NDA</span></span>
+                  <span class="proj__tags"><span class="tag-intern">Internship</span><span>Enterprise</span><span class="tag-nda" title="Shared under NDA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect class="lock-body" x="4" y="9.5" width="16" height="12.5" rx="4.5"/><path d="M12 14.4v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>NDA</span></span>
                 </span>
                 <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
               </span>
@@ -705,20 +720,6 @@
                 <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
               </span>
               <span class="proj__media"><img class="proj__cover" src="images/cover-neo.webp" width="1400" height="800" alt="Neo on an iPhone held in a hand" loading="lazy"></span>
-            </a>
-          </li>
-          <li>
-            <a class="proj proj--cover" style="--cover-bg: linear-gradient(180deg, #f8fbff 0%, #f6faff 30%, #f1f7ff 55%, #eaf3fe 75%, #e5f0fe 90%, #e2eefd 100%); --cover-bg-dark: linear-gradient(180deg, #222636 0%, #222636 50%, #222c42 65%, #23355a 80%, #254070 92%, #26457a 100%)" href="CareOS/index.html">
-              <span class="proj__head">
-                <span class="proj__text">
-                  <span class="proj__title">Dementia &amp; Alzheimer&#39;s care app</span>
-                  <span class="proj__desc">A shared care platform that connects families and caregivers to coordinate daily routines and ensure continuity of care.</span>
-                  <span class="sr-only">Opens the case study.</span>
-                  <span class="proj__tags"><span>Academic Project</span><span>Health Tech</span></span>
-                </span>
-                <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </span>
-              <span class="proj__media"><img class="proj__cover" src="images/cover-care.webp" width="1400" height="800" alt="" loading="lazy"></span>
             </a>
           </li>
         </ul>
