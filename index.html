@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Harsh Dhokte is a UI/UX designer based in Pune, India, who designs research-driven digital products.">
-<meta name="theme-color" content="#15171e">
+<meta name="theme-color" content="#f5f8ff">
 <title>Harsh Dhokte Portfolio</title>
 <script>
-  /* runs before the page paints: flag that scripts work, and restore the theme a visitor picked last time */
+  /* runs before the page paints: flag that scripts work, and open in light mode unless the visitor picked dark last time */
   document.documentElement.classList.add('js');
+  document.documentElement.dataset.mode = 'light';
   try { const pick = localStorage.getItem('hd-theme'); if (pick === 'dark' || pick === 'light') document.documentElement.dataset.mode = pick; } catch (err) {}
   /* the preloader plays once per visit: coming back from a case study (or reloading) skips it */
   try { if (sessionStorage.getItem('hd-pl')) document.documentElement.classList.add('no-pl'); else sessionStorage.setItem('hd-pl', '1'); } catch (err) {}
@@ -582,6 +583,12 @@
     .dock, .dock.is-on { transition: opacity .2s ease, visibility 0s; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
+
+  /* ---------- Sky hero: sky blue from the LinkedIn banner, fading smoothly to the page colour ---------- */
+  .hero { background: linear-gradient(180deg, #b9def4 0.0%, #bbdff4 6.4%, #c1e1f5 12.9%, #c9e5f7 19.3%, #d2e9f9 25.8%, #dcedfa 32.2%, #e5f1fc 38.7%, #edf5fe 45.1%, #f3f7ff 51.6%, #f5f8ff 58.0%); }
+  :root[data-mode="dark"] .hero, :root[data-theme="dark"]:not([data-mode="light"]) .hero { background: linear-gradient(180deg, #1d3354 0.0%, #1d3253 6.4%, #1d304f 12.9%, #1c2d49 19.3%, #1c2a42 25.8%, #1b263b 32.2%, #1b2334 38.7%, #1a202e 45.1%, #1a1e2a 51.6%, #1a1d29 58.0%); }
+  .sakura { z-index: 2; }   /* the branch stays above the sky */
+
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -901,7 +908,7 @@
 
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-    /* ---- Light / dark: follows the device (or the viewer) until the visitor picks one with the dots ---- */
+    /* ---- Light / dark: opens in light; the visitor can switch with the dots, and the choice is remembered ---- */
     const dots = [...document.querySelectorAll('.tbtn')];
     const deviceDark = matchMedia('(prefers-color-scheme: dark)');
     const currentTheme = () => {
@@ -1154,7 +1161,7 @@
   })();
 
   /* ---- Pixel sakura: the branch is drawn cell by cell. Moving the cursor through the blossoms shakes petals loose;
-     a few also drop on their own about every 3 seconds. Petals fall, drift, fade out, and regrow on the branch. ---- */
+     a few also drop on their own about every 1.4 seconds. Petals fall, drift, fade out, and regrow on the branch. ---- */
   (() => {
     const cv = document.querySelector('.sakura');
     if (!cv || !cv.getContext) return;
@@ -1218,11 +1225,14 @@
       g.globalAlpha = 1;
     };
 
+    let sized = '';
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 3);
       const vw = document.documentElement.clientWidth;
-      cell = Math.min(vw < 760 ? vw / 150 : vw / 256, 6);                   /* the cell grows smoothly with the window, so the branch keeps one size at a given width */
-      dc = Math.max(2, Math.ceil(cell * dpr));                              /* drawn in whole device pixels, then scaled to the cell size */
+      if (sized === vw + '@' + dpr) return;              /* only redraw when the width or screen scale really changed */
+      sized = vw + '@' + dpr;
+      dc = Math.max(2, Math.round(vw * dpr / (vw < 760 ? 150 : 256)));   /* one cell in whole device pixels keeps edges crisp */
+      cell = dc / dpr;
       const across = Math.min(COLS + 8, Math.floor(vw / cell));
       cv.width = across * dc; cv.height = (ROWS + FALL) * dc;
       cv.style.width = across * cell + 'px'; cv.style.height = (ROWS + FALL) * cell + 'px';
@@ -1263,7 +1273,7 @@
       for (let i = near.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [near[i], near[j]] = [near[j], near[i]]; }
       const now = performance.now();
       for (const k of near.slice(0, max)) {
-        on[k] = 0; grown[k] = 0; back[k] = now + 7000 + Math.random() * 6000;      /* regrows 7 to 13 seconds later */
+        on[k] = 0; grown[k] = 0; back[k] = now + 1800 + Math.random() * 1200;      /* regrows 1.8 to 3 seconds later, about as long as a petal takes to fall */
         parts.push({ x: C[k], y: R[k], vx: (Math.random() - .5) * 1.6 + pushX, vy: 1.2 + Math.random() * 1.6 + pushY, p: P[k], age: 0, life: 1.8 + Math.random() * 1.0, ph: Math.random() * 6.3 });
       }
       if (near.length) wake();
@@ -1290,21 +1300,22 @@
       if (q.x >= -2 && q.y >= -2 && q.x <= COLS + 2 && q.y <= ROWS + 2) shed(q.x, q.y, 3.2, .7, 8);
     }, { passive: true });
 
-    /* about every 3 seconds a breeze drops a few petals from one random blossom */
+    /* about every 1.4 seconds a breeze drops a few petals from one random blossom */
     const gust = () => {
       clearTimeout(gustT);
       gustT = setTimeout(() => {
         if (visible && !document.hidden && !calm.matches) {
           const live = pink.filter((k) => on[k]);
-          if (live.length) { const k = live[(Math.random() * live.length) | 0]; shed(C[k] + .5, R[k] + .5, 2.4, .6, 4 + ((Math.random() * 5) | 0), (Math.random() - .5) * 1.2); }
+          if (live.length) { const k = live[(Math.random() * live.length) | 0]; shed(C[k] + .5, R[k] + .5, 2.4, .6, 3 + ((Math.random() * 4) | 0), (Math.random() - .5) * 1.2); }
         }
         gust();
-      }, 2800 + Math.random() * 400);
+      }, 1200 + Math.random() * 400);
     };
     if ('IntersectionObserver' in window) new IntersectionObserver(([seen]) => { visible = seen.isIntersecting; }).observe(cv);
 
     let rz = 0;
     addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(size); });
+    if (window.ResizeObserver) new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(size); }).observe(document.documentElement);   /* the scrollbar returning after the preloader changes the width without a resize event, so the branch keeps one size on every visit */
     size();
     gust();
   })();
@@ -1483,5 +1494,6 @@ const MON = {"pal":{"k":"#3c4245","b":"#607d99","d":"#4f6879","c":"#f9e4b9","C":
     new MutationObserver(() => { if (dlg.open) make(); }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
   })();
 </script>
+
 </body>
 </html>
